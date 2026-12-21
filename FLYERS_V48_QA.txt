@@ -1,0 +1,40 @@
+OHGS v48 — NEW FLYERS QA
+18 December 2026
+
+RESULT: PASS in the local built preview and source checks. Production deployment was not performed as part of this update.
+
+SCOPE
+Home, Offers and Gallery have the two uploaded flyers. Products has the new INGCO rain gear listing and there is a dedicated rain gear product page. The complete website retains all previous media, pages, language and theme fixes.
+
+AUTOMATED SOURCE VALIDATION — PASS
+npm run qa: 42 HTML pages (41 public), 242 image references, 25 video placements, 2413 bilingual text entries and 41 unique canonical URLs. Local links, image paths, ordering links and page metadata passed.
+Daily flyer scheduling passed, including 14-day samples, Tanzania midnight and year rollover.
+Theme tests passed for all 42 pages, saved choices, unavailable-storage backup, inline startup, metadata and SVG controls.
+All 22 MP4 variants and 11 posters passed the existing verification. Eight new JPEG/WebP images and the new product page passed the featured flyer verification.
+npm run build passed. A separate missing-file fixture proved that the new guard rejects a missing rain-gear WebP with its exact path.
+
+RESPONSIVE BROWSER AUDIT — 80 CASES, ZERO FAILURES
+5 pages x 4 widths x 2 themes x 2 languages.
+Pages: Home, Offers, Gallery, Products, INGCO rain gear product page.
+Widths: 320, 390, 768 and 1440 CSS pixels.
+Themes: light and dark. Languages: English and Kiswahili.
+Checked horizontal overflow, theme/language state, theme metadata, flyer presence and fit, new visible text contrast, bilingual WhatsApp messages and phone destinations. Minimum measured new-text contrast: 5.36:1.
+These checks use desktop Chrome with responsive iframe widths. They do not constitute tests on every physical device or mobile browser.
+
+VISUAL AND CUSTOMER FLOW CHECKS — PASS
+- Home's top notice jumps to the new flyers.
+- Phone view: flyers stack at their natural proportions, with full images, readable text, full-size viewing links and large enquiry buttons.
+- Desktop view: both flyers appear side by side in matching frames without cropping the artwork.
+- Light mode phone layout and dark mode desktop Kiswahili layout were visually inspected. Light mode desktop Kiswahili was also checked.
+- Products search for rain shows the new listing; View collection opens the rain gear product page.
+- New product hero image loads; switching its language changes the heading and browser document title to Kiswahili.
+- The original full-size images load at 1290 x 1343 (rain gear) and 1290 x 1677 (Christmas).
+- Local deployment diagnostics: release matches v48-new-flyers, videos/posters 33 / 33, required flyer/page files 19 / 19.
+- The existing 40.7-second Home showroom video remained muted, looping and playing with readyState 4 and no error. Playback time advanced from 17.2 to 24.4 seconds.
+- WhatsApp messages were inspected; no customer message was sent.
+
+CONTENT CHECK
+The rain flyer shows rain coats, rain suits and gum boots; unspecified models, sizes, stock and prices are handled as enquiries. The Christmas flyer advertises 40% off but does not state eligible models, an expiry date or prices. The website asks OHGS to confirm those details. OHGS enquiries use +255 689 528 193.
+
+PACKAGE CHECK
+The full ZIP is intended for a new repository/project and includes all old media plus the eight new image files. The smaller update ZIP requires the previous complete website and preserves its existing media. Both contain the same current runtime pages and controllers. Check /version-check.txt after deployment: v48-new-flyers.

@@ -1,0 +1,20 @@
+OHGS v49 — FLYER PRODUCT AND OFFER DETAILS
+20 December 2026
+
+The two new flyers remain prominent on Home, Offers and Gallery. Home has a notice below the header that jumps to them.
+
+LATEST IMPROVEMENTS
+- Each rainwear type has its own detail page and WhatsApp enquiry: INGCO hooded rain coat; INGCO hooded jacket-and-trouser rain suit; INGCO gum boots.
+- Product facts match the yellow designs shown in the supplied flyer. The collection is advertised as heavy-duty, waterproof and durable. Confirm exact model, fit, sizes, stock and price with OHGS.
+- A dedicated Christmas machine offer page explains the advertised 40% discount and asks customers to confirm eligible machines, current offer prices, dates and stock.
+- Products, Power Tools and Workshop show the Christmas promotion with a detail link.
+- Outdoor, Construction and WALKLANDER safety footwear pages link to INGCO rainwear.
+- English/Kiswahili text and tab titles, responsive images, full-size viewing and light/dark themes are retained.
+
+Read FLYER_DETAILS_README.txt for exact page paths and simple upload steps. Read FLYER_DETAILS_QA.txt for current validation. Earlier QA files record their named releases.
+
+AFTER DEPLOYMENT
+/version-check.txt must show v49-flyer-details.
+/deploy-test must show the same release, 33 / 33 videos/posters and 23 / 23 required flyer/page files.
+
+This is the updated source package. The live website changes after GitHub upload and Vercel deployment.

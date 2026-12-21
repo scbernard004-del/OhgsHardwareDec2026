@@ -1,0 +1,16 @@
+OHGS v46 — COMPLETE NEW PROJECT PACKAGE CHECK
+22 November 2026
+
+- Extracted the current complete website archive into a fresh folder containing no node_modules, old Git repository or Vercel project binding.
+- Ran npm run qa successfully: 41 HTML pages (40 public), 233 image references, 25 video placements, 2,312 bilingual entries and 40 unique canonical URLs.
+- Daily flyer QA passed 14-day, Tanzania midnight and year-rollover checks.
+- Ran npm run build successfully in that fresh folder, without an existing dist or another project's dependencies. The source build and QA use Node's built-in modules.
+- Verified that the build output includes the v46 video manifest, all 22 MP4 variant files and all 11 posters, byte-for-byte equal to their source files.
+- Preserved all 228 media files from the preceding complete package and all runtime HTML/JavaScript/CSS/configuration bytes. No pictures or videos were regenerated or removed.
+- Updated START_HERE.txt, UPLOAD_TO_GITHUB.txt and DEPLOY_TO_NEW_VERCEL.txt for creating a new repository and a new Vercel project.
+- Added README.md and .gitignore. index.html, package.json, vercel.json and media are at the archive root.
+- Verified archive integrity and checked that it includes every source file, all media, and no node_modules, prebuilt dist, old Git history, old Vercel binding or preview test harness.
+
+The website runtime is the same v46-video-recovery release tested for automatic playback. See VIDEO_RECOVERY_QA.txt for those browser checks. A new GitHub repository and Vercel deployment have not been created in your accounts. After you publish and deploy, use /version-check.txt and /deploy-test on the new .vercel.app address: expect v46-video-recovery, 33 / 33 videos/posters, and 10 / 10 flyer checks.
+
+The ZIP is a complete project and can populate an empty repository. Optional contact-email delivery still requires your own SMTP environment variables in the new Vercel project. Website pages, media and WhatsApp actions do not need those settings.

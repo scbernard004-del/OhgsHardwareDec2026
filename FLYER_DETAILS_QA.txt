@@ -1,0 +1,31 @@
+OHGS v49 — FLYER DETAILS QA
+20 December 2026
+
+RESULT: PASS on source checks and the local built preview. Production deployment was not performed.
+
+IMAGE AND WORD REVIEW
+The supplied rainwear image shows a yellow long hooded coat, a yellow hooded jacket with matching trousers, and yellow tall pull-on gum boots. The collection is advertised as heavy-duty, waterproof and durable. The website does not invent materials, model numbers, sizes, ratings or prices.
+The Christmas flyer advertises 40% off professional tools/machines. Eligible models, offer prices and dates are not supplied; the website asks OHGS to confirm these before ordering. Contact details match the flyers: +255 689 528 193, Uhuru Road, Arusha. INGCO capitalization in the Kiswahili enquiry messages was standardized in the final source review.
+
+SOURCE CHECKS — PASS
+npm run qa: 46 HTML pages, 45 public pages, 256 image references, 25 video placements, 2684 bilingual text entries and 45 unique canonical URLs.
+Local links, images, unique titles, bilingual metadata and ordering passed. Daily scheduling and all-page theme tests passed, including Tanzania midnight, year rollover, saved preferences and unavailable-storage fallback.
+All 22 MP4 variants and 11 posters passed media validation. Eight featured flyer images and five collection/detail/offer pages passed the extended upload guard.
+Negative fixtures: a missing rain suit page and a missing responsive image are rejected with exact filenames.
+npm run build passed.
+
+RESPONSIVE BROWSER CHECKS — PASS
+224 cases, 0 failures.
+14 affected pages x four widths (320, 390, 768, 1440 CSS px) x two themes x two languages.
+Pages: Home; Products; Offers; Gallery; INGCO rain gear collection; coat, suit and gum boot detail pages; Christmas offer page; Power Tools; Workshop; Outdoor; Construction; WALKLANDER safety footwear.
+Checked horizontal overflow, theme/language, browser theme metadata, flyer fit, visible new text contrast and bilingual enquiries. Minimum measured contrast: 5.36:1. These are responsive desktop Chrome checks, not a test of every physical device/browser.
+
+VISUAL AND CUSTOMER FLOW CHECKS — PASS
+Home's notice links to both flyers. The three rainwear links open their detail pages. Products links to the Christmas offer page. The rain coat page shows the correct colour and design. The new Christmas page and confirmation steps were inspected on desktop in Kiswahili. The gum boot page was inspected at 390 px in light mode/English, then dark mode/Kiswahili. Its heading, tab title and enquiry changed language. Full flyers fit without cropping. Enquiry destinations use the correct OHGS number; no message was sent.
+Local diagnostics: all releases match v49-flyer-details; 23 / 23 flyer/page files and 33 / 33 video/poster files available.
+
+PACKAGE CHECKS
+All 328 previous file paths and every byte of the 236 existing media files are preserved. New files are four detail/offer HTML pages plus the current readme and QA report. The full ZIP is for an empty repository. The smaller update requires the existing complete website and retains its old media. The extracted full ZIP is build-checked. Applying the smaller update to the previous full ZIP must produce the same current project bytes.
+
+AFTER DEPLOYMENT
+/version-check.txt must show v49-flyer-details. /deploy-test must report 23 / 23 flyer/page files and 33 / 33 videos/posters. Check the actual devices used by the owner and customers.

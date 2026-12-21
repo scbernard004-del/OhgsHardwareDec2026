@@ -1,0 +1,61 @@
+OHGS v49 — NEW FLYERS + COMPLETE NEW GITHUB AND VERCEL PROJECT
+20 December 2026
+
+LATEST ADDITIONS
+The two new flyers are featured directly below the Home video hero. A notice above the hero links straight to them. Both also appear on Offers and Gallery. INGCO rain gear has a new Products listing and its own product page. The coat, suit and gum boots each have their own detail page, and the Christmas promotion has an offer page. Relevant category pages link to them. Read FLYER_DETAILS_README.txt and FLYER_DETAILS_QA.txt for the latest details and checks.
+
+THIS IS THE FULL WEBSITE
+Use OHGS_GITHUB_UPLOAD_READY.zip to create an EMPTY, NEW repository and a NEW Vercel project. It includes every website page, all pictures and flyers, all 22 MP4 video variants, all 11 posters and the latest autoplay, OHGS logo and mobile light/dark theme fixes. No files from an older project are required.
+
+A. EXTRACT THE WEBSITE
+1. Download OHGS_GITHUB_UPLOAD_READY.zip and extract it.
+2. Open the extracted folder. You should see index.html, package.json, vercel.json and the media folder together.
+3. Copy the contents of this folder into your repository. Do not upload the ZIP or put an extra containing folder above index.html.
+
+B. MAKE A NEW GITHUB REPOSITORY — SIMPLEST METHOD ON WINDOWS
+1. Open GitHub Desktop and sign in to your GitHub account.
+   Official download: https://desktop.github.com/
+2. Choose File > New repository. Use this name: ohgs-hardware-2026
+   If that repository name already exists in your account, use another name such as ohgs-hardware-2026-v2.
+3. Click Create repository.
+4. Choose Repository > Show in Explorer. Copy ALL extracted website files and folders into this new repository folder.
+5. Return to GitHub Desktop. Leave all website files selected. In Summary enter:
+   OHGS website with Christmas and INGCO rain gear flyers
+6. Click Commit to main (or the displayed default branch).
+7. Click Publish repository, check your account and repository name, then Publish repository. If it is already published, use Push origin instead.
+8. Choose Repository > View on GitHub. Confirm index.html and package.json are at the top level, and open media to confirm its pictures, videos and subfolders were uploaded.
+
+The full project contains more than 100 files. GitHub Desktop uploads the complete folder without splitting the files across browser upload batches. For GitHub website uploads, read UPLOAD_TO_GITHUB.txt.
+
+C. MAKE A NEW VERCEL PROJECT AND LINK
+1. Sign in at https://vercel.com/.
+2. Choose Add New > Project.
+3. Find your NEW GitHub repository and click Import. Select the repository created in section B.
+4. Set the Project Name to ohgs-hardware-2026, or another available LOWERCASE name. Do not enter OhgsHardware or NewOhgs; uppercase names cause the validation error shown previously.
+5. Use these settings:
+   Framework Preset: Other
+   Root Directory: ./
+   Build Command: npm run build
+   Output Directory: dist
+   Install Command: keep Automatic/default
+6. The website, videos and WhatsApp links do not need email environment variables. Email delivery from the contact form is optional and needs your own SMTP values configured separately in this new project.
+7. Click Deploy. Wait until the deployment is Ready, then click Visit. Vercel supplies the actual new .vercel.app address. The exact address may differ from the example project name.
+
+D. CHECK THE NEW ADDRESS
+1. Open /version-check.txt after the new website address. It must show v49-flyer-details.
+2. Open /deploy-test and press Check deployed files. All three release values must match v49-flyer-details.
+3. Videos and posters must show 33 / 33 available. New flyer files must show 23 / 23 available.
+4. Open Home and Gallery. Visible video previews start muted and repeat when the browser permits autoplay. Tap Sound on to hear audio. Data Saver or reduced-motion preferences may require Play.
+5. Test the language switch, light/dark modes, mobile navigation, pictures and WhatsApp buttons.
+
+If the build reports that video or featured flyer media is incomplete, upload the exact missing files listed in the log, including their media/ folder paths, then commit again. The full package contains those files.
+
+No old Git history, old Vercel project binding, node_modules or prebuilt dist folder is included. The new project builds from these source files. Creating the project gives you a new Vercel link; it does not automatically move an existing custom domain.
+
+OPTIONAL EMAIL AND CUSTOM DOMAIN
+After the new link works, read DEPLOY_TO_NEW_VERCEL.txt for the remaining options. The new Vercel project does not inherit environment variables from another project. Keep actual email credentials in Vercel settings; .env.example is only a template.
+
+LOCAL PREVIEW AND CHECKS
+In the website folder, run npm ci, then npm run dev. For validation run npm run qa and npm run build. Read VIDEO_RECOVERY_QA.txt for the existing playback QA and NEW_PROJECT_QA.txt for the clean-folder packaging checks.
+
+PRESERVED THEME UPDATE: Read THEME_FIX_GUIDE.txt. New visitors start in light mode; saved light/dark choices are preserved across pages. Header controls, menu icons, forms and mobile order buttons use the selected theme. After upload, confirm v49-flyer-details before comparing the mobile display.

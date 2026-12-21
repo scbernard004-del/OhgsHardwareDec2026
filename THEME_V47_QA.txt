@@ -1,0 +1,32 @@
+OHGS v47-clear-themes — THEME AND RESPONSIVE QA
+22 November 2026, Africa/Dar_es_Salaam
+
+REFERENCE AND CHANGE
+The supplied phone image showed the light-mode sun icon over a dark page and low-contrast menu strokes. This release makes the theme explicit in the startup metadata and CSS, uses foreground SVG menu icons, improves contrast for controls and forms, and makes the mobile ordering instructions easier to read. Existing choices are preserved; new visitors start in light mode.
+
+BROWSER LAYOUT AND CONTRAST AUDIT
+- Audited 236 cases in Chromium: all 41 HTML pages (40 public plus the deployment check) at 320px in Kiswahili and 1440px in English, in both themes. Home, Products, Contact, Gallery, Offers and the batching-plant product page were also checked at 390px, 768px and 1024px in both languages and themes.
+- No horizontal overflow, out-of-viewport header controls, theme state mismatches, wrong body backgrounds, language mismatches or mismatched color-scheme metadata were found.
+- The first contrast scan flagged fallback text inside video elements in 24 cases. The video fallback colour was explicitly made white, and the audit was corrected to inspect painted text ranges rather than treating non-rendered video fallback content as visible page text. All 24 affected cases passed the final focused recheck; minimum measured text contrast in that recheck was 5.36:1.
+- The other 212 cases passed the initial scan. The scan covers rendered website text with computed foreground and ancestor surface colours; it is not a formal WCAG certification or a contrast audit of text embedded inside pictures.
+
+MANUAL BROWSER CHECKS
+- Inspected the mobile Contact form in light and dark themes at 390px: clear header/wordmark, menu icon, headings, labels, field text, borders, buttons and bottom order controls.
+- Focused a form field and verified the bottom order bar hides, avoiding interference while entering text.
+- Opened the navigation at 320px in English, including the longer Kiswahili language-switch label: no horizontal overflow, menu panel fits, and the menu switches from the hamburger SVG to its close SVG. Checked both light and dark menu colours.
+- Navigated from Contact to Products with dark mode selected. Dark mode remained selected. Opened Products directly and refreshed: dark remained.
+- Switched to light, navigated to Contact and refreshed: light remained and the browser scheme metadata was only light.
+- Inspected the desktop light Home page. The main showroom video played automatically, muted, with duration 40.7 seconds, advancing playback and readyState 4.
+- /deploy-test on the local preview returned the matching v47 release, 33 / 33 video/poster assets and 10 / 10 flyer files available.
+
+AUTOMATED SOURCE CHECKS
+- npm run qa passed: 41 HTML pages, 233 image references, 25 video placements, 2,312 bilingual text entries, 40 unique canonical URLs, customer ordering and enquiry handling.
+- Daily flyer QA passed: 14 days, Tanzania midnight transitions and year rollover.
+- New theme regression checks passed: saved light/dark choice across new pages and return visits, repeated toggles, storage change events, blocked-storage backup behaviour, matching mode/icons/browser metadata, and identical startup logic in every HTML page.
+- npm run build passed, creating the static deployment with all videos/posters and a v47 video manifest.
+- Package integrity checks preserve all 228 original media files byte-for-byte and exclude dependencies, built output, browser QA fixtures, old project bindings and transfer helpers.
+
+LIMITS AND DEPLOYMENT
+Tests used the local Chromium preview and responsive frames; a physical Samsung, iPhone or separate Safari/Firefox session was not available. Browsers/extensions that forcibly repaint website colours outside normal theme handling can still override a site's appearance. The release implements standard browser opt-out metadata and CSS; see THEME_FIX_GUIDE.txt if a device continues forcing dark colours after deploying v47.
+
+This package is ready to upload; these checks do not claim the live Vercel site has already changed. Upload and deploy, then confirm /version-check.txt says v47-clear-themes and /deploy-test passes before comparing the phone display.

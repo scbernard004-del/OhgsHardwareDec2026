@@ -1,0 +1,27 @@
+OHGS v47 — MOBILE LIGHT AND DARK THEME FIX
+22 November 2026
+
+WHAT CHANGED
+- Light mode uses pale page backgrounds, white header/cards/forms, navy text and readable secondary copy.
+- Dark mode uses coordinated navy backgrounds, lighter text and visible field/control borders.
+- The selected theme updates both CSS and browser color-scheme metadata immediately, including at startup. The supplied phone screenshot showed the light-mode icon while the page had been darkened; the menu used CSS background lines that lost contrast. The menu now uses foreground SVG strokes.
+- Mobile order steps are shown as three readable rows. Forms use 16-pixel labels and input text, with clear borders and focus indicators.
+- Header and bottom order controls have solid theme-aware backgrounds, adequate touch targets and room at narrow widths.
+- New visitors start in light mode. An existing saved light or dark preference takes priority and remains selected through page changes, refresh and return visits.
+- All earlier video, picture, language and daily flyer content is included.
+
+UPLOAD THIS COMPLETE VERSION
+1. Extract OHGS_GITHUB_UPLOAD_READY.zip.
+2. Copy ALL extracted contents into your connected GitHub repository and keep the media folder paths. Commit with: Fix OHGS mobile light and dark themes.
+3. Let Vercel deploy the new commit, or redeploy the updated production branch without the old build cache.
+4. Open /version-check.txt on the actual website address. It must say v47-clear-themes.
+5. Open /deploy-test and press Check deployed files. Release values should match v47-clear-themes, video/poster checks should show 33 / 33, and flyer checks 10 / 10.
+6. On the phone, select light mode. Expect a white header with dark logo text, dark menu strokes, pale page backgrounds, dark readable text and white form fields. Select dark mode: text and icons should turn light against the navy surfaces.
+7. Open another page, refresh, and use Back. The selected theme should remain. Test the mobile menu, order buttons and contact form.
+
+For a new repository and a new Vercel address, follow START_HERE.txt. The full ZIP contains the entire project and can populate an empty repository.
+
+BROWSER SUPPORT
+The site declares its own selected theme using standard color-scheme metadata and CSS. Phone browsers or extensions that override website colours through an independent forced-dark feature can still repaint content outside the site's control. If a phone still darkens the v47 light theme, check that browser's forced-dark website setting. This does not require changing the website to dark mode.
+
+See THEME_V47_QA.txt for the completed verification scope and limits.

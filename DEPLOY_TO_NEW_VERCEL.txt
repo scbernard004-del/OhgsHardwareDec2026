@@ -1,0 +1,30 @@
+OHGS — NEW VERCEL PROJECT FROM A NEW GITHUB REPOSITORY
+
+Use the COMPLETE OHGS_GITHUB_UPLOAD_READY.zip. Read START_HERE.txt first for creating and uploading the new GitHub repository.
+
+1. In Vercel choose Add New > Project, then Import the NEW GitHub repository.
+2. Project Name: ohgs-hardware-2026, or another available lowercase name. Avoid capitals and spaces.
+3. Framework Preset: Other.
+4. Root Directory: ./ (repository root, where index.html and package.json are visible).
+5. Build Command: npm run build.
+6. Output Directory: dist.
+7. Keep the default Install Command. The included vercel.json also defines the build command and output directory.
+8. Website pages, pictures, video playback and WhatsApp links do not need SMTP settings. Optional contact-email delivery requires the values from .env.example to be configured in the NEW project's Environment Variables; these are not inherited from your old project.
+9. Click Deploy and wait for Ready. Click Visit and copy the new .vercel.app address Vercel actually assigns.
+10. On that address, open /version-check.txt and confirm v49-flyer-details. Then open /deploy-test and press Check deployed files: 33 / 33 videos/posters and 23 / 23 flyer files should be available.
+11. Check Home and Gallery, then test English/Kiswahili, light/dark mode and the ordering buttons on a phone and computer.
+
+If Vercel does not list the new repository, refresh the import page. If it still does not appear, use the GitHub account's repository access controls in the Vercel Git connection to authorize this new repository, then return to Import.
+
+Do not import the old repository by mistake. The new project's settings should list the new repository and the branch you uploaded, normally main.
+
+OPTIONAL CUSTOM DOMAIN — AFTER THE NEW LINK WORKS
+Creating a new project does not move the existing domain. Keep the domain on the current project until the new .vercel.app address passes the checks above. Then use Vercel's Domains controls to move the domain to the new project, or add it to the new project's Settings > Domains and follow Vercel's instructions for its current assignment. Use exactly the DNS records Vercel displays if DNS changes are required.
+
+Official guides:
+https://vercel.com/docs/git
+https://vercel.com/docs/builds/configure-a-build
+https://vercel.com/docs/project-configuration/general-settings
+https://vercel.com/docs/domains
+
+After the custom domain is connected, follow GOOGLE_SEARCH_SETUP.txt for Google Search Console and the sitemap.
