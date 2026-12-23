@@ -1,26 +1,21 @@
-OHGS — UPLOAD THE COMPLETE WEBSITE TO A NEW REPOSITORY
+OHGS v51 — GITHUB SOURCE
 
-Recommended: follow section B in START_HERE.txt to create and publish the entire project through GitHub Desktop on Windows. It handles all website files together.
+This repository already contains the website. Use the latest main branch of scbernard004-del/OhgsHardwareDec2026 rather than an older downloaded ZIP.
 
-IF YOU PREFER THE GITHUB WEBSITE
-1. Create a new repository, for example ohgs-hardware-2026. You may initialize it with a README so Add file is available.
-2. Extract OHGS_GITHUB_UPLOAD_READY.zip. Do not upload the ZIP itself.
-3. Open the repository root and choose Add file > Upload files. Start with the extracted root files (index.html, package.json, vercel.json, scripts and instructions) and the api folder, keeping the root file count below 100 in that upload.
-4. Upload the complete media folder and all its subfolders in batches of at most 100 files. Always preserve the same paths: a file referenced as media/responsive/example.webp must be uploaded at that path.
-5. For a batch inside a subfolder, navigate to that matching GitHub folder before uploading its files. If the folder does not exist yet, drag a smaller local folder tree into the repository root so its directory path is created. Do not flatten files into the wrong folder or accidentally add an extra media/media level.
-6. Commit each batch. Use a summary such as Upload OHGS website files, then Upload OHGS videos and pictures. An extended description is optional.
-7. Confirm all files and folders are present before importing this repository into Vercel. The main showroom files are media/ohgs-nov26-arusha-showroom.mp4 and media/ohgs-nov26-arusha-showroom-mobile.mp4; both are included in the full ZIP.
+TO USE A SEPARATE REPOSITORY
+1. Import/copy the current repository, or clone it with GitHub Desktop and publish the complete source under a new repository name.
+2. Keep index.html, package.json, package-lock.json, vercel.json, build-static.mjs, verification scripts, api and media at the root. Preserve every nested media folder and file.
+3. Keep .gitignore and .env.example. Never upload real .env values, credentials, node_modules, dist or the .git folder to the new repository.
+4. Commit with a summary such as Update OHGS artwork display and enquiry handling. The extended description is optional.
+5. Import the new repository in Vercel and follow DEPLOY_TO_NEW_VERCEL.txt.
 
-If browser upload batches or folders become confusing, use GitHub Desktop: clone the new repository, choose Repository > Show in Explorer, copy all extracted website files into that folder, then Commit and Push origin. This is the easiest way to avoid missing media or wrong folder paths.
+For browser-based uploads, use batches of no more than 100 files and preserve each file's exact folder path. GitHub Desktop handles the complete folder tree more reliably. Do not upload the ZIP itself.
 
-IMPORTANT
-- index.html, package.json, vercel.json, build-static.mjs, verify-featured-flyers.mjs and verify-video-media.mjs belong at the repository ROOT.
-- media belongs beside index.html, with its nested folders unchanged.
-- Keep the included .gitignore. Do not copy node_modules or dist into the repository.
-- This complete package is suitable for an empty repository. The optional OHGS_V49_FLYER_DETAILS_UPDATE.zip is only an update for an existing OHGS website; keep all its old media files.
+Local validation:
+npm ci
+npm run qa
+npm run build
 
-Once the upload is complete, follow DEPLOY_TO_NEW_VERCEL.txt to create the new project and obtain its new .vercel.app address.
-
-Official instructions:
-https://docs.github.com/en/desktop/overview/creating-your-first-repository-using-github-desktop
+Official guides:
+https://docs.github.com/en/repositories/creating-and-managing-repositories/importing-a-repository-with-github-importer
 https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository

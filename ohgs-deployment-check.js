@@ -76,12 +76,12 @@
     var videoList=document.getElementById('video-media-results');
     if(videoList){videoList.replaceChildren();videoChecks.forEach(function(check){if(!check)return;var row=document.createElement('li'),name=document.createElement('code'),state=document.createElement('span');name.textContent=check.path;state.textContent=(check.ok?(sw()?'Linapatikana':'Available'):(sw()?'Halipo au si sahihi':'Missing or invalid'))+(check.status?' ('+check.status+')':'');row.append(name,state);videoList.appendChild(row)})}
     var messages={
-      ready:['Check the release, every video and poster, and the new flyer files.','Kagua toleo, kila video na picha yake, pamoja na mafaili mapya ya matangazo.'],
+      ready:['Check the release, every video and poster, and the artwork and product page files.','Kagua toleo, kila video na picha yake, pamoja na picha na kurasa za bidhaa.'],
       checking:['Checking deployed files…','Mafaili yanakaguliwa…'],
       success:['The release matches and all videos, posters and flyer files are available. Open Home to test playback.','Toleo linafanana na video, picha za video na matangazo yote yanapatikana. Fungua Mwanzo kujaribu video.'],
       'video-missing':['Some video files are missing or invalid. Open the video results below, upload the complete repair media folder, and redeploy.','Baadhi ya mafaili ya video hayapo au si sahihi. Fungua matokeo ya video hapa chini, pakia folda nzima ya media ya marekebisho kisha sambaza upya.'],
       'video-manifest':['The video file list is missing or out of date. Upload all files from the repair package and redeploy.','Orodha ya mafaili ya video haipo au ni ya zamani. Pakia mafaili yote ya kifurushi cha marekebisho kisha sambaza upya.'],
-      missing:['Some new flyer files are missing or have the wrong file type. Upload the complete media/flyers folder and redeploy.','Baadhi ya mafaili mapya ya matangazo hayapo au yana aina isiyo sahihi. Pakia folda nzima ya media/flyers kisha sambaza upya.'],
+      missing:['Some artwork or product page files are missing or have the wrong file type. Upload the complete media/flyers folder and redeploy.','Baadhi ya picha na kurasa za bidhaa hayapo au yana aina isiyo sahihi. Pakia folda nzima ya media/flyers kisha sambaza upya.'],
       mismatch:['The files do not match. Upload the complete package and redeploy the connected project.','Mafaili hayafanani. Pakia kifurushi kizima kisha sambaza upya mradi uliounganishwa.'],
       error:['The version file could not be checked. Confirm the upload and try again.','Faili la toleo halikuweza kukaguliwa. Hakikisha limepakiwa kisha jaribu tena.']
     };

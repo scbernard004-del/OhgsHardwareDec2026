@@ -5,7 +5,7 @@
   var DAY = 86400000;
   var EAT = 10800000;
   var timer;
-  document.documentElement.dataset.ohgsDailyRelease = 'v49-flyer-details';
+  document.documentElement.dataset.ohgsDailyRelease = 'v51-notification-fix';
   function selectionForDate(value) {
     var date = value instanceof Date ? value : new Date(value);
     if (!Number.isFinite(date.getTime())) throw new RangeError('A valid date is required.');

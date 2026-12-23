@@ -1,4 +1,4 @@
-OHGS v49 — DETAILS CHECKED AGAINST YOUR TWO FLYERS
+OHGS v50 — DETAILS CHECKED AGAINST YOUR TWO FLYERS
 20 December 2026
 
 CORRECT PRODUCT INFORMATION
@@ -12,7 +12,7 @@ The Christmas flyer advertises 40% off professional tools and machines. It does 
 Contact details on the flyers: 0689 528 193 / +255 689 528 193, Uhuru Road, Arusha, www.ohgs.co.tz. Website WhatsApp links use 255689528193 and product-specific messages in English or Kiswahili.
 
 WHERE TO FIND THEM
-- Home: top notice, both complete flyers below the video hero, Offer details and links for each rainwear type.
+- Home: both complete images below the video hero, with ordinary product headings, Offer details and links for each rainwear type.
 - Offers and Gallery: both flyers and the same detail links.
 - Products: Christmas promotion near the top, plus the searchable INGCO collection listing with coat, suit and gum boot links.
 - product-power-tools and workshop-equipment: Christmas promotion and link to offer details.
@@ -27,13 +27,13 @@ NEW PAGES
 Each has its own English/Kiswahili title and description. Product pages contain only confirmed visible product facts. The offer page does not invent a SKU list, price or expiry date.
 
 UPDATE YOUR EXISTING GITHUB / VERCEL WEBSITE
-1. Extract OHGS_V49_FLYER_DETAILS_UPDATE.zip.
+1. Extract the current repository source.
 2. Copy its contents into the existing complete website repository, replacing matching files and keeping the folder paths. Keep all older pictures, videos and files that are not in the update.
 3. Commit with: Add verified flyer product and offer details.
 4. Push the commit and let the connected Vercel project deploy. Wait for Ready.
-5. On the deployed address open /version-check.txt. Expect v49-flyer-details.
+5. On the deployed address open /version-check.txt. Expect v51-notification-fix.
 6. Open /deploy-test, press Check deployed files and expect 33 / 33 video/poster files and 23 / 23 flyer/page files available.
-7. Open Home, press View both flyers, and check each new detail link on a phone and computer.
+7. Open Home, scroll to the images below the video hero, and check each detail link on a phone and computer.
 
 FOR A NEW EMPTY REPOSITORY / VERCEL PROJECT
 Use the complete OHGS_GITHUB_UPLOAD_READY.zip. Extract it, upload all its contents and keep index.html, package.json and media at the repository root. Follow START_HERE.txt. Use a lowercase Vercel project name, Framework Other, root ./, build npm run build, output dist.

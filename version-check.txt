@@ -1,2 +1,2 @@
-OHGS RELEASE v49-flyer-details — precise rainwear product pages, Christmas offer details and relevant category links. All earlier fixes retained.
-2026-12-20
+OHGS RELEASE v51-notification-fix — artwork announcement removed from all pages and diagnostics; validated email enquiry handling; phone alert setup pending provider activation.
+2026-12-23

@@ -24,7 +24,6 @@
     "Christmas Machine Promotion":"Ofa ya Mashine za Krismasi",
     "INGCO Rain Coats, Rain Suits & Gum Boots | OHGS Arusha":"Makoti, Suti na Mabuti ya Mvua INGCO | OHGS Arusha",
     "Explore INGCO rain coats, rain suits and gum boots at OHGS on Uhuru Road, Arusha. Ask for available sizes, current stock and prices.":"Angalia makoti, suti na mabuti ya mvua ya INGCO OHGS, Uhuru Road, Arusha. Uliza saizi zinazopatikana, stok na bei za sasa.",
-    "Latest OHGS offers":"Ofa mpya za OHGS",
     "INGCO Rain Gear Collection":"Vifaa vya Mvua vya INGCO",
     "OHGS INGCO rain gear flyer showing yellow rain coats, a jacket and trouser rain suit, and gum boots":"Tangazo la OHGS la makoti, suti ya koti na suruali, na mabuti ya mvua ya INGCO ya rangi ya njano",
     "OHGS Christmas machine sales promotion flyer advertising 40 percent off professional tools":"Tangazo la OHGS la ofa ya mashine na zana za kitaalamu za Krismasi lenye punguzo la asilimia 40",

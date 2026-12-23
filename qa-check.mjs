@@ -3,7 +3,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 
 const root = process.cwd();
-const release = 'v49-flyer-details';
+const release = 'v51-notification-fix';
 const phone = '255689528193';
 const htmlFiles = fs.readdirSync(root).filter((name) => name.endsWith('.html')).sort();
 const publicFiles = htmlFiles.filter((name) => name !== 'deploy-test.html');
@@ -146,10 +146,7 @@ for (const required of ['name="name"', 'name="phone"', 'name="message"', 'name="
   if (!contact.includes(required)) errors.push(`contact.html: missing ${required}`);
 }
 
-const notifyClient = fs.readFileSync(path.join(root, 'ohgs-email-notifications.js'), 'utf8');
-if (!/return response\.ok/.test(notifyClient) || !/sent \? successText : errorText/.test(notifyClient)) {
-  errors.push('contact form: success and failure responses are not handled separately');
-}
+// Notification success/failure behaviour is exercised in qa-notifications.mjs.
 
 const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
 for (const canonical of canonicals) if (!sitemap.includes(`<loc>${canonical}</loc>`)) errors.push(`sitemap: missing ${canonical}`);

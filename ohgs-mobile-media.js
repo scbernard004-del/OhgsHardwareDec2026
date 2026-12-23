@@ -2,8 +2,8 @@
   'use strict';
   if(window.OHGSMediaReady)return;
   window.OHGSMediaReady=true;
-  document.documentElement.dataset.ohgsMediaRelease='v49-flyer-details';
-  function mediaUrl(value){var url=new URL(value,document.baseURI);url.searchParams.set('v','v49-flyer-details');return url.href}
+  document.documentElement.dataset.ohgsMediaRelease='v51-notification-fix';
+  function mediaUrl(value){var url=new URL(value,document.baseURI);url.searchParams.set('v','v51-notification-fix');return url.href}
   var videos=Array.prototype.slice.call(document.querySelectorAll('video[data-video-src]'));
   function isSw(){return document.documentElement.lang==='sw'}
   function orderLanguage(){

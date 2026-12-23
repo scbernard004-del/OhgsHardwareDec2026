@@ -1,149 +1,72 @@
 (function () {
-  const endpoint = "/api/notify";
-  const sentClicks = new Set();
-
-  function textFrom(el) {
-    if (!el) return "";
-    return (el.getAttribute("data-product") ||
-      el.getAttribute("aria-label") ||
-      el.getAttribute("title") ||
-      el.textContent ||
-      "").trim().replace(/\s+/g, " ").slice(0, 220);
+  'use strict';
+  const endpoint = '/api/notify', sentClicks = new Map();
+  function requestId() { return window.crypto?.randomUUID ? window.crypto.randomUUID() : 'ohgs-' + Date.now() + '-' + Math.random().toString(36).slice(2); }
+  function pageName() { return window.location.pathname || '/'; }
+  function label(el) { return (el?.getAttribute('data-product') || el?.textContent || '').trim().replace(/\s+/g,' ').slice(0,220); }
+  function productFor(el) {
+    const article = el.closest('article,.flyer-context,.product-detail,.video-card');
+    return el.getAttribute('data-product') || article?.querySelector('h3,h2,h1')?.textContent?.trim().slice(0,220) || document.querySelector('h1')?.textContent?.trim().slice(0,220) || document.title;
   }
-
-  function pageName() {
-    return window.location.pathname || "/";
-  }
-
   async function notify(payload) {
-    const controller = typeof AbortController === "function" ? new AbortController() : null;
-    const timeout = controller ? setTimeout(() => controller.abort(), 8000) : null;
+    if (!/^https?:$/.test(window.location.protocol)) return false;
+    const controller = typeof AbortController === 'function' ? new AbortController() : null;
+    const timeout = controller ? setTimeout(() => controller.abort(), 20000) : null;
     try {
-      const response = await fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        keepalive: true,
-        signal: controller ? controller.signal : undefined,
-        body: JSON.stringify(Object.assign({
-          source: "OHGS Website",
-          page: pageName()
-        }, payload || {}))
-      });
-      return response.ok;
-    } catch (err) {
-      if (!err || err.name !== "AbortError") {
-        console.warn("OHGS notification could not be sent.", err);
-      }
-      return false;
-    } finally {
-      if (timeout) clearTimeout(timeout);
-    }
+      const response = await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,signal:controller?.signal,body:JSON.stringify(Object.assign({page:pageName(),requestId:requestId()},payload))});
+      const result = await response.json().catch(() => ({}));
+      return response.ok && result.ok === true;
+    } catch { return false; }
+    finally { if (timeout) clearTimeout(timeout); }
   }
-
-  function formToObject(form) {
-    const data = {};
-    new FormData(form).forEach((value, key) => {
-      data[key] = String(value || "").trim();
-    });
-
-    const inputs = form.querySelectorAll("input, textarea, select");
-    inputs.forEach((field, index) => {
-      const key = field.name || field.id || field.placeholder || `field_${index + 1}`;
-      if (!data[key]) data[key] = String(field.value || "").trim();
-    });
-
-    const findByWords = (words) => {
-      const entries = Object.entries(data);
-      const found = entries.find(([k]) => words.some(w => k.toLowerCase().includes(w)));
-      return found ? found[1] : "";
-    };
-
-    return {
-      name: data.name || data.fullname || findByWords(["name", "jina"]),
-      phone: data.phone || data.mobile || data.whatsapp || findByWords(["phone", "mobile", "whatsapp", "simu"]),
-      email: data.email || findByWords(["email", "barua"]),
-      message: data.message || data.details || data.inquiry || findByWords(["message", "details", "inquiry", "maelezo", "ujumbe"]) || JSON.stringify(data),
-      product: data.product || data.service || form.getAttribute("data-product") || document.title,
-      website: data.website || ""
-    };
+  function prefillWhatsApp(form, data, sw) {
+    const fallback = form.querySelector('.contact-whatsapp-fallback');
+    if (!fallback) return;
+    const message = (sw ? 'Habari OHGS, naomba taarifa kuhusu bidhaa.\n' : 'Hello OHGS, I would like to ask about a product.\n') + (sw ? 'Jina: ' : 'Name: ') + data.name + '\n' + (sw ? 'Simu: ' : 'Phone: ') + data.phone + '\n' + data.message;
+    fallback.href = 'https://wa.me/255689528193?text=' + encodeURIComponent(message);
   }
-
-  document.addEventListener("submit", async function (event) {
+  document.addEventListener('submit', async function (event) {
     const form = event.target;
-    if (!form || !form.matches("form")) return;
-
+    if (!form?.matches('form.contact-form')) return;
     event.preventDefault();
-    if (form.dataset.sending === "true") return;
-
-    if (!form.checkValidity()) {
-      form.reportValidity();
-      return;
-    }
-
-    const details = formToObject(form);
-    if (details.website) return;
-
-    const submitButton = form.querySelector('button[type="submit"], input[type="submit"]');
-    const submitLabel = submitButton && submitButton.querySelector("span");
-    const originalButtonText = submitLabel ? submitLabel.textContent : (submitButton ? submitButton.value || submitButton.textContent : "");
-    const sw = document.body.classList.contains("sw") || document.documentElement.lang === "sw";
-    form.dataset.sending = "true";
-    if (submitButton) {submitButton.disabled = true;submitButton.classList.add("is-sending");submitButton.setAttribute("aria-busy","true");}
-    if (submitLabel) submitLabel.textContent = sw ? "Inatuma…" : "Sending…";
-
-    const sent = await notify({
-      eventType: "form_submission",
-      action: "Customer submitted website form",
-      name: details.name,
-      phone: details.phone,
-      email: details.email,
-      product: details.product,
-      message: details.message
-    });
-
-    const successText = sw
-      ? "Asante. Taarifa zako zimetumwa OHGS."
-      : "Thank you. Your inquiry has been sent to OHGS.";
-    const errorText = sw
-      ? "Ujumbe haukutumwa. Tafadhali tumia kitufe cha WhatsApp au piga simu OHGS."
-      : "Your message could not be sent. Please use the WhatsApp button or call OHGS.";
-
-    let status = form.querySelector(".ohgs-form-status");
-    if (!status) {
-      status = document.createElement("p");
-      status.className = "ohgs-form-status";
-      form.appendChild(status);
-    }
-    status.classList.toggle("is-error", !sent);
-    status.textContent = sent ? successText : errorText;
-    if (sent) form.reset();
-
+    if (form.dataset.sending === 'true') return;
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    const fields = new FormData(form), get = key => String(fields.get(key) || '').trim();
+    if (get('website')) return;
+    const details = {name:get('name'),phone:get('phone'),email:get('email'),message:get('message'),website:get('website'),product:form.getAttribute('data-product') || 'Product request'};
+    const button = form.querySelector('button[type="submit"]'), span = button?.querySelector('span');
+    const original = span?.textContent;
+    const sw = document.documentElement.lang === 'sw';
+    form.dataset.sending = 'true';
+    form.dataset.notifyRequestId ||= requestId();
+    if (button) { button.disabled = true; button.classList.add('is-sending'); button.setAttribute('aria-busy','true'); }
+    if (span) span.textContent = sw ? 'Inatuma…' : 'Sending…';
+    prefillWhatsApp(form,details,sw);
+    const sent = await notify(Object.assign({eventType:'form_submission',requestId:form.dataset.notifyRequestId},details));
+    let status = form.querySelector('.ohgs-form-status');
+    if (!status) { status = document.createElement('p'); status.className = 'ohgs-form-status'; status.setAttribute('role','status'); status.setAttribute('aria-live','polite'); form.appendChild(status); }
+    status.classList.toggle('is-error',!sent);
+    status.textContent = sent ? (sw ? 'Asante. Ombi lako limetumwa OHGS.' : 'Thank you. Your product request has been sent to OHGS.') : (sw ? 'Ombi halijathibitishwa. Tafadhali endelea kupitia WhatsApp au piga simu OHGS.' : 'Your request has not been confirmed. Please continue on WhatsApp or call OHGS.');
+    if (sent) { form.reset(); delete form.dataset.notifyRequestId; }
     delete form.dataset.sending;
-    if (submitButton) {submitButton.disabled = false;submitButton.classList.remove("is-sending");submitButton.removeAttribute("aria-busy");}
-    if (submitLabel) submitLabel.textContent = submitLabel.getAttribute(document.documentElement.lang === "sw" ? "data-sw" : "data-en") || originalButtonText;
+    if (button) { button.disabled = false; button.classList.remove('is-sending'); button.removeAttribute('aria-busy'); }
+    if (span) span.textContent = span.getAttribute(document.documentElement.lang === 'sw' ? 'data-sw' : 'data-en') || original;
   }, true);
-
-  document.addEventListener("click", function (event) {
-    const link = event.target.closest("a, button");
+  document.addEventListener('click', function (event) {
+    const link = event.target?.closest?.('a[href]');
     if (!link) return;
-
-    const href = link.getAttribute("href") || "";
-    const label = textFrom(link);
-    const isWhatsApp = href.includes("wa.me") || href.toLowerCase().includes("whatsapp");
-    const isOrder = isWhatsApp || /order|quote|inquiry|buy|whatsapp|agiza|omba|ulizia/i.test(label);
-
-    if (!isOrder) return;
-
-    const key = `${pageName()}|${href}|${label}`;
-    if (sentClicks.has(key)) return;
-    sentClicks.add(key);
-    setTimeout(() => sentClicks.delete(key), 60000);
-
-    notify({
-      eventType: "order_click",
-      action: isWhatsApp ? "Customer clicked WhatsApp/order button" : "Customer clicked inquiry/order button",
-      product: link.getAttribute("data-product") || label || document.title,
-      message: `Customer clicked: ${label || href}`
-    });
+    const href = link.getAttribute('href') || '';
+    let type;
+    if (/^https:\/\/(?:wa\.me\/255689528193|api\.whatsapp\.com\/send\?)/i.test(href)) type = 'whatsapp_click';
+    else if (/^tel:/i.test(href) && href.replace(/\D/g,'') === '255689528193') type = 'phone_click';
+    else return;
+    const product = productFor(link), key = type + '|' + product, now = Date.now();
+    let last = sentClicks.get(key) || 0;
+    try { last = Math.max(last,Number(sessionStorage.getItem('ohgs-notify:' + key)) || 0); } catch {}
+    if (now - last < 60000) return;
+    sentClicks.set(key,now);
+    try { sessionStorage.setItem('ohgs-notify:' + key,String(now)); } catch {}
+    // Contact navigation remains immediate; the click is not a completed order.
+    notify({eventType:type,product,message:'Selected contact action: ' + label(link)});
   }, true);
 })();

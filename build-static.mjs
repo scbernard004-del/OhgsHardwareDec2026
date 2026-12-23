@@ -2,12 +2,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { verifyVideoMedia } from './verify-video-media.mjs';
 import { verifyFeaturedFlyers } from './verify-featured-flyers.mjs';
+import { verifyVisibleContent } from './verify-visible-content.mjs';
 
 const root = process.cwd();
 const dist = path.join(root, 'dist');
 const staticExtensions = new Set(['.html', '.css', '.js', '.png', '.ico', '.txt', '.xml', '.webmanifest']);
 const videoManifest = verifyVideoMedia(root);
 verifyFeaturedFlyers(root);
+verifyVisibleContent(root);
 
 if (path.dirname(dist) !== root || path.basename(dist) !== 'dist') {
   throw new Error('Refusing to build outside the OHGS project directory.');
@@ -39,4 +41,4 @@ if (fs.existsSync(mediaSource)) {
 
 fs.writeFileSync(path.join(dist, 'ohgs-video-manifest.json'), JSON.stringify(videoManifest, null, 2) + '\n');
 
-console.log('OHGS v49 static deployment created with verified videos/posters, clear themes, automatic source recovery and all earlier features.');
+console.log('OHGS v51 static deployment created with verified videos/posters, clear themes, automatic source recovery and all earlier features.');

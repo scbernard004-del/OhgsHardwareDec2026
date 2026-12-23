@@ -1,47 +1,24 @@
-# OHGS Hardware — complete website
+# OHGS Hardware
 
-This is the full v49-flyer-details website, ready for a new GitHub repository and a new Vercel project. The Christmas machine promotion and INGCO rain gear flyers appear prominently on Home, Offers and Gallery, with responsive images, readable English/Kiswahili details and WhatsApp enquiries. INGCO rain gear has a searchable Products listing, a collection page and separate detail pages for the coat, suit and gum boots. The Christmas promotion has its own offer page. Related category pages link customers to the appropriate products and offer. All pages, product pictures, flyers, 22 MP4 video variants and 11 video posters are included. The latest inline OHGS logo, English/Kiswahili and muted autoplay updates are preserved. Version 47 improves mobile light/dark contrast, SVG menu controls, readable form fields and theme metadata. New visitors start in light mode; saved choices persist across pages.
+Release **v51-notification-fix**. The artwork appears directly on Home, Offers, Gallery and the relevant product pages, without an update announcement or extra promotional labels. The build rejects older announcement text. HTML revalidates when opened and shared assets use a new release URL.
 
-Read **START_HERE.txt** for the complete setup. For a fresh project, use the full **OHGS_GITHUB_UPLOAD_READY.zip**. Extract it before copying the files.
+The existing English/Kiswahili content, saved light/dark modes, responsive pictures, seven Home video placements and all media are preserved.
 
-## Create a new repository
+## Deploy this repository
 
-The easiest full upload on Windows is GitHub Desktop:
+This repository is the source of truth. In Vercel, import it or connect the intended project to `scbernard004-del/OhgsHardwareDec2026`, production branch `main`. Use Framework **Other**, root `./`, build `npm run build`, output `dist`, default install command. After deployment, `/version-check.txt` must show **v51-notification-fix**. `/deploy-test` checks 33 video/poster files and 23 artwork/product files.
 
-1. Choose **File > New repository**, name it `ohgs-hardware-2026`, then create it.
-2. Choose **Repository > Show in Explorer**. Copy all extracted website files and folders into that repository folder. `index.html`, `package.json`, `vercel.json` and `media` must be directly inside it.
-3. Return to GitHub Desktop. Enter `OHGS website with Christmas and INGCO rain gear flyers`, then **Commit to main**.
-4. Choose **Publish repository**, confirm the repository details and publish it to your GitHub account.
+For a separate GitHub repository, copy or import this current repository, including `api`, all root files and the complete `media` tree. Do not use an older downloaded ZIP or flatten media folders. See `START_HERE.txt`.
 
-There are more than 100 files, so GitHub Desktop is the simplest way to upload the whole website together. If using GitHub's website, upload at most 100 files per batch and preserve the exact folder paths. Read **UPLOAD_TO_GITHUB.txt**.
+## Owner alerts
 
-## Create a new Vercel project
+The existing SMTP email handler validates form enquiries and records WhatsApp/call button clicks as enquiries, never completed purchases. It sends to the fixed server-side `NOTIFY_TO_EMAIL` address. The form preserves customer details on failure and offers a prefilled WhatsApp alternative. Duplicate clicks and retry requests are suppressed on a best-effort basis; this is not a durable order ledger.
 
-Choose **Add New > Project**, import the new repository and use these settings:
+**Email delivery still requires real SMTP credentials in the intended Vercel project and an inbox test. Automatic SMS and WhatsApp alerts are not implemented or active yet.** The owner needs a provisioned messaging account and approved senders/templates before that integration can be connected. Existing customer WhatsApp and telephone links continue to use **+255 689 528 193**.
 
-| Setting | Value |
-| --- | --- |
-| Project name | `ohgs-hardware-2026`, or another available lowercase name |
-| Framework Preset | Other |
-| Root Directory | `./` |
-| Build Command | `npm run build` |
-| Output Directory | `dist` |
-| Install Command | Automatic/default |
+Read `NOTIFICATIONS_SETUP.md` for account setup and verification. Keep credentials in Vercel Environment Variables, never GitHub or chat.
 
-Deploy and wait for **Ready**. Open the `.vercel.app` address Vercel assigns. Website pages, photos, videos and WhatsApp enquiries work without email settings. Optional contact-email delivery requires your own SMTP settings in Vercel; these are not copied from another project.
-
-## Verify the new address
-
-1. Open `/version-check.txt`: expect `v49-flyer-details`.
-2. Open `/deploy-test`, press **Check deployed files**: expect **33 / 33** videos and posters and **23 / 23** new flyer files available.
-3. Open Home and Gallery. Visible videos start muted when browser/device preferences permit; **Sound on** enables audio.
-4. Test English/Kiswahili, light/dark mode, navigation and WhatsApp links.
-
-The build rejects missing video or featured flyer files with their exact paths. Keep the full `media` folder. There is no old Git history or Vercel project link in this package.
-
-After the new address works, you can move the existing custom domain using **DEPLOY_TO_NEW_VERCEL.txt**. Creating a new project does not move the domain automatically.
-
-## Local commands
+## Check locally
 
 ```sh
 npm ci
@@ -50,6 +27,4 @@ npm run build
 npm run dev
 ```
 
-Official setup references: [GitHub Desktop](https://docs.github.com/en/desktop/overview/creating-your-first-repository-using-github-desktop), [Vercel Git deployments](https://vercel.com/docs/git), [Vercel build settings](https://vercel.com/docs/builds/configure-a-build).
-
-For the latest changes and upload options, read **LATEST_FLYERS_UPDATE.txt**. Current validation results are in **FLYER_DETAILS_QA.txt**. Read **FLYER_DETAILS_README.txt** for the product details and page placement.
+QA covers all 46 pages, responsive media references, bilingual content, theme persistence, the Tanzania day rotation, notification validation/deduplication/failures, and rejection of stale artwork announcements. Test doubles are used for SMTP tests; those tests do not verify real inbox delivery. Earlier named QA reports are historical.
